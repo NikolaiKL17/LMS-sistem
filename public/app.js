@@ -26,7 +26,7 @@ async function api(url, options = {}) {
   const headers = { ...(options.headers || {}) };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
 
-  const response = await fetch(url, { ...options, headers });
+  const response = await fetch(url, { ...options, headers, cache: "no-store" });
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
