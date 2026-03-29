@@ -20,6 +20,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.45;
   color: var(--text);
   background: radial-gradient(circle at 15% 10%, #fff9f0 0, #f4e8d3 45%, #ead8ba 100%);
   overflow-x: hidden;
@@ -112,15 +113,22 @@ button {
 input,
 select,
 textarea {
+  width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
   border: 1px solid #c8bca9;
   background: #fff;
 }
 
+textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
 button {
   border: 0;
   border-radius: 10px;
+  min-height: 44px;
   padding: 10px 14px;
   background: linear-gradient(90deg, var(--brand), var(--brand-2));
   color: #fff;
@@ -193,12 +201,17 @@ table {
   border-collapse: collapse;
 }
 
+.responsive-table {
+  table-layout: fixed;
+}
+
 th,
 td {
   border-bottom: 1px solid var(--line);
   text-align: left;
   padding: 8px;
   font-size: 14px;
+  vertical-align: top;
 }
 
 .status {
@@ -253,7 +266,128 @@ td {
     padding: 14px;
   }
 
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar button {
+    width: 100%;
+  }
+
+  .card,
+  .login-panel {
+    padding: 14px;
+  }
+
   .brand {
     font-size: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .layout {
+    padding: 10px;
+  }
+
+  .panel {
+    border-radius: 14px;
+  }
+
+  .auth-switch {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-box {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .row {
+    align-items: stretch;
+  }
+
+  .row button,
+  .row input,
+  .row select {
+    width: 100%;
+  }
+
+  .responsive-table,
+  .responsive-table thead,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table th,
+  .responsive-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .responsive-table tr {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    background: rgba(255, 249, 240, 0.6);
+    box-shadow: 0 8px 18px rgba(71, 52, 23, 0.08);
+  }
+
+  .responsive-table td {
+    display: grid;
+    grid-template-columns: minmax(96px, 40%) 1fr;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    overflow-wrap: anywhere;
+  }
+
+  .responsive-table td:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .responsive-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .responsive-table td.row {
+    gap: 8px;
+  }
+
+  .responsive-table td.row::before {
+    align-self: start;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 34px;
+  }
+
+  .subtitle,
+  .role-badge,
+  .demo-box,
+  th,
+  td {
+    font-size: 13px;
+  }
+
+  .responsive-table td {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .responsive-table td::before {
+    margin-bottom: 2px;
   }
 }

@@ -88,11 +88,13 @@ async function renderAdmin() {
         <div><b>Выполнено:</b> ${dashboard.completed}</div>
         <div><b>Просрочено:</b> ${dashboard.overdue}</div>
       </div>
-      <table>
+      <table class="responsive-table">
         <thead><tr><th>Группа</th><th>Студентов</th><th>Средний балл</th></tr></thead>
         <tbody>
           ${dashboard.groupStats
-            .map((g) => `<tr><td>${g.name}</td><td>${g.students}</td><td>${g.avg_score ?? "-"}</td></tr>`)
+            .map(
+              (g) => `<tr><td data-label="Группа">${g.name}</td><td data-label="Студентов">${g.students}</td><td data-label="Средний балл">${g.avg_score ?? "-"}</td></tr>`
+            )
             .join("")}
         </tbody>
       </table>
@@ -169,7 +171,7 @@ async function renderAdmin() {
 
     <section class="panel card">
       <h4>Оценки и ручная корректировка</h4>
-      <table>
+      <table class="responsive-table">
         <thead>
           <tr><th>ID</th><th>Студент</th><th>Задание</th><th>Оценка</th><th>Действия</th></tr>
         </thead>
@@ -177,11 +179,11 @@ async function renderAdmin() {
           ${grades
             .map(
               (g) => `<tr>
-                <td>${g.id}</td>
-                <td>${g.student_name}</td>
-                <td>${g.assignment_title}</td>
-                <td>${g.score ?? "-"}</td>
-                <td class="row">
+                <td data-label="ID">${g.id}</td>
+                <td data-label="Студент">${g.student_name}</td>
+                <td data-label="Задание">${g.assignment_title}</td>
+                <td data-label="Оценка">${g.score ?? "-"}</td>
+                <td data-label="Действия" class="row">
                   <input type="number" min="0" max="100" value="${g.score ?? 0}" id="score-${g.id}" style="width:90px" />
                   <button data-action="score" data-id="${g.id}">Сохранить</button>
                   <button data-action="reopen" data-id="${g.id}" class="secondary">Повтор</button>
@@ -378,7 +380,7 @@ async function renderAdmin() {
 
       previewGroupResult.innerHTML = `
         <p><b>Группа:</b> ${data.group.name} (${data.group.course_title}), студентов: ${data.group.students_count}</p>
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr><th>ID</th><th>Задание</th><th>Тема</th><th>Тип</th><th>Категория</th><th>Дедлайн</th></tr>
           </thead>
@@ -386,12 +388,12 @@ async function renderAdmin() {
             ${rows
               .map(
                 (r) => `<tr>
-                  <td>${r.id}</td>
-                  <td>${r.title}</td>
-                  <td>${r.theme_title}</td>
-                  <td>${r.type}</td>
-                  <td>${r.category_name || "-"}</td>
-                  <td>${r.deadline ? new Date(r.deadline).toLocaleString() : "-"}</td>
+                  <td data-label="ID">${r.id}</td>
+                  <td data-label="Задание">${r.title}</td>
+                  <td data-label="Тема">${r.theme_title}</td>
+                  <td data-label="Тип">${r.type}</td>
+                  <td data-label="Категория">${r.category_name || "-"}</td>
+                  <td data-label="Дедлайн">${r.deadline ? new Date(r.deadline).toLocaleString() : "-"}</td>
                 </tr>`
               )
               .join("")}
@@ -441,19 +443,19 @@ async function renderStudent() {
                 <div class="panel card">
                   <h5>${theme.title}</h5>
                   <p>${theme.description || ""}</p>
-                  <table>
+                  <table class="responsive-table">
                     <thead><tr><th>Задание</th><th>Тип</th><th>Категория</th><th>Дедлайн</th><th>Статус</th><th>Действие</th></tr></thead>
                     <tbody>
                       ${theme.assignments
                         .map(
                           (a) => `
                             <tr>
-                              <td>${a.title}</td>
-                              <td>${a.type}</td>
-                              <td>${a.category_name || "-"}</td>
-                              <td>${a.deadline ? new Date(a.deadline).toLocaleString() : "-"}</td>
-                              <td><span class="status ${statusClass(a.status)}">${a.status}</span></td>
-                              <td>
+                              <td data-label="Задание">${a.title}</td>
+                              <td data-label="Тип">${a.type}</td>
+                              <td data-label="Категория">${a.category_name || "-"}</td>
+                              <td data-label="Дедлайн">${a.deadline ? new Date(a.deadline).toLocaleString() : "-"}</td>
+                              <td data-label="Статус"><span class="status ${statusClass(a.status)}">${a.status}</span></td>
+                              <td data-label="Действие">
                                 ${a.type === "TEST" ? `<button data-test="${a.id}">Пройти тест</button>` : `<label><input type="file" data-doc="${a.id}" />` + `<span> Загрузить</span></label>`}
                               </td>
                             </tr>`
@@ -471,12 +473,12 @@ async function renderStudent() {
 
     <section class="panel card">
       <h3>Мои оценки</h3>
-      <table>
+      <table class="responsive-table">
         <thead><tr><th>Курс</th><th>Задание</th><th>Попытка</th><th>Оценка</th><th>Дата</th></tr></thead>
         <tbody>
           ${grades
             .map(
-              (g) => `<tr><td>${g.course_title}</td><td>${g.assignment_title}</td><td>${g.attempt_no}</td><td>${g.score ?? "-"}/${g.max_score}</td><td>${new Date(g.submitted_at).toLocaleString()}</td></tr>`
+              (g) => `<tr><td data-label="Курс">${g.course_title}</td><td data-label="Задание">${g.assignment_title}</td><td data-label="Попытка">${g.attempt_no}</td><td data-label="Оценка">${g.score ?? "-"}/${g.max_score}</td><td data-label="Дата">${new Date(g.submitted_at).toLocaleString()}</td></tr>`
             )
             .join("")}
         </tbody>
