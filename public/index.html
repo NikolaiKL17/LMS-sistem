@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Учебный портал</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+
+    <main class="layout">
+      <section id="loginView" class="panel login-panel">
+        <h1 class="brand">LMS</h1>
+        <p class="subtitle">Система управления обучением</p>
+
+        <div class="auth-switch">
+          <button id="showLoginBtn" type="button" class="secondary">Вход</button>
+          <button id="showRegisterBtn" type="button" class="secondary">Регистрация</button>
+        </div>
+
+        <form id="loginForm" class="form-grid">
+          <label>
+            Email
+            <input id="email" type="email" required />
+          </label>
+
+          <label>
+            Пароль
+            <input id="password" type="password" required />
+          </label>
+
+          <button type="submit">Войти</button>
+          <p id="loginError" class="error"></p>
+        </form>
+
+        <form id="registerForm" class="form-grid hidden">
+          <label>
+            Имя
+            <input id="regName" type="text" minlength="2" required />
+          </label>
+
+          <label>
+            Email
+            <input id="regEmail" type="email" required />
+          </label>
+
+          <label>
+            Пароль
+            <input id="regPassword" type="password" minlength="8" required />
+          </label>
+
+          <label>
+            Учебная группа
+            <input id="regGroupName" type="text" minlength="2" placeholder="Например: РПО23-3" required />
+          </label>
+
+          <button type="submit">Создать аккаунт</button>
+          <p id="registerError" class="error"></p>
+        </form>
+
+        <div class="demo-box">
+          <p>Тестовый администратор: admin@lms.local / admin123</p>
+          <p>Тестовый студент: student@lms.local / student123</p>
+        </div>
+      </section>
+
+      <section id="appView" class="hidden">
+        <header class="topbar panel">
+          <div>
+            <h2 id="welcome"></h2>
+            <p id="roleBadge" class="role-badge"></p>
+          </div>
+          <button id="logoutBtn" class="secondary">Выйти</button>
+        </header>
+
+        <div id="adminView" class="hidden stack"></div>
+        <div id="studentView" class="hidden stack"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,549 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Администратор",
+      "email": "admin@lms.local",
+      "password_hash": "$2a$10$VcnLvQueL2au2nJOiV1HN.WfM1pbbtL7jgZr5nS48wgDhynY9z5ii",
+      "role": "ADMIN",
+      "group_id": null,
+      "last_login": "2026-03-26T19:09:31.173Z"
+    },
+    {
+      "id": 2,
+      "name": "Студент",
+      "email": "student@lms.local",
+      "password_hash": "$2a$10$EN/.pefEQbc60OXA9o0KnuZ6QM.hhyPbReCEn4dfBMKvCPiTcI2/W",
+      "role": "STUDENT",
+      "group_id": 1,
+      "last_login": "2026-03-26T19:09:26.501Z"
+    },
+    {
+      "id": 3,
+      "name": "???????? ??????? 2986",
+      "email": "newstudent2986@lms.local",
+      "password_hash": "$2a$10$jgSDkA3Ekl4QmXwjXZWeK.Ma/iSv8IeBO4yiUqBq0Ws0aD0awktAW",
+      "role": "STUDENT",
+      "group_id": 1,
+      "last_login": "2026-03-20T03:54:22.636Z"
+    },
+    {
+      "id": 4,
+      "name": "student@lms.local",
+      "email": "nikola21@gmail.com",
+      "password_hash": "$2a$10$z9ijYPZfKvTuQKkb38mTE.mNX2mUf3pLWH7qLz0OMVmLWimqNZ1Hu",
+      "role": "STUDENT",
+      "group_id": 2,
+      "last_login": "2026-03-20T04:07:32.946Z"
+    },
+    {
+      "id": 5,
+      "name": "????????",
+      "email": "verify1774553369@example.com",
+      "password_hash": "$2a$10$iEwjmG2efoAgY.PjmyA2Z.ZHhocM2SxwKF3bIOdP3Kvr6KfVz01hy",
+      "role": "STUDENT",
+      "group_id": 5,
+      "last_login": "2026-03-26T19:29:29.635Z"
+    },
+    {
+      "id": 6,
+      "name": "Kolya2",
+      "email": "nikola291@gmail.com",
+      "password_hash": "$2a$10$rskRoCyO6JywqVNO/kG0b.Le.ENrUYoo76pU0iMVL0hHPgKsIxRG2",
+      "role": "STUDENT",
+      "group_id": 4,
+      "last_login": "2026-03-26T19:32:00.298Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "title": "Введение в программирование",
+      "description": "Базовый курс по JS",
+      "created_at": "2026-03-20T03:30:34.237Z"
+    },
+    {
+      "id": 2,
+      "title": "3",
+      "description": "Разработка телеграм бота",
+      "created_at": "2026-03-20T03:50:15.959Z"
+    },
+    {
+      "id": 3,
+      "title": "4",
+      "description": "Програмирование",
+      "created_at": "2026-03-20T04:12:26.674Z"
+    },
+    {
+      "id": 4,
+      "title": "6",
+      "description": "разработчики",
+      "created_at": "2026-03-26T19:03:22.931Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "name": "ПИ-101",
+      "course_id": 1
+    },
+    {
+      "id": 2,
+      "name": "РПО23-3",
+      "course_id": 2
+    },
+    {
+      "id": 3,
+      "name": "РПО23-3",
+      "course_id": 3
+    },
+    {
+      "id": 4,
+      "name": "РПО",
+      "course_id": 4
+    },
+    {
+      "id": 5,
+      "name": "?????-??????-999",
+      "course_id": null
+    }
+  ],
+  "themes": [
+    {
+      "id": 1,
+      "course_id": 1,
+      "title": "Основы JavaScript",
+      "description": "Переменные, условия, циклы"
+    },
+    {
+      "id": 2,
+      "course_id": 2,
+      "title": "ИИ",
+      "description": "Использование ии "
+    },
+    {
+      "id": 3,
+      "course_id": 3,
+      "title": "Nnnnw",
+      "description": "qwqwdqwdq"
+    },
+    {
+      "id": 4,
+      "course_id": 4,
+      "title": "сми система",
+      "description": "создать платформу для размещения сми"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Лабораторная"
+    },
+    {
+      "id": 2,
+      "name": "Беговые дорожки "
+    },
+    {
+      "id": 3,
+      "name": "Итоговая"
+    }
+  ],
+  "assignments": [
+    {
+      "id": 1,
+      "theme_id": 1,
+      "target_group_id": 1,
+      "type": "TEST",
+      "category_id": 1,
+      "title": "Тест по переменным",
+      "description": "Проверьте знания по let/const",
+      "start_at": "2026-03-20T03:30:34.237Z",
+      "deadline": "2026-03-27T03:30:34.403Z",
+      "max_score": 100,
+      "task_file_path": null
+    },
+    {
+      "id": 2,
+      "theme_id": 1,
+      "target_group_id": 1,
+      "type": "DOCUMENT",
+      "category_id": 1,
+      "title": "Практическая работа 1",
+      "description": "Подготовьте отчет в PDF",
+      "start_at": "2026-03-20T03:30:34.237Z",
+      "deadline": "2026-03-30T03:30:34.403Z",
+      "max_score": 100,
+      "task_file_path": null
+    },
+    {
+      "id": 3,
+      "theme_id": 2,
+      "target_group_id": 3,
+      "type": "TEST",
+      "category_id": 1,
+      "title": "ИИ",
+      "description": "ии",
+      "start_at": "2026-03-20T09:13",
+      "deadline": "2026-03-21T09:13",
+      "max_score": 100,
+      "task_file_path": null
+    },
+    {
+      "id": 4,
+      "theme_id": 4,
+      "target_group_id": 4,
+      "type": "DOCUMENT",
+      "category_id": 3,
+      "title": "СМИ платформа",
+      "description": "Создать платформу и отправить тз документом",
+      "start_at": "2026-03-27T00:04",
+      "deadline": "2026-03-28T00:04",
+      "max_score": 100,
+      "task_file_path": null
+    }
+  ],
+  "tests": [
+    {
+      "id": 1,
+      "assignment_id": 1
+    },
+    {
+      "id": 2,
+      "assignment_id": 3
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "test_id": 1,
+      "text": "Как объявить переменную, которую нельзя переопределить?",
+      "image": null
+    },
+    {
+      "id": 2,
+      "test_id": 1,
+      "text": "Какие объявления имеют блочную область видимости?",
+      "image": null
+    }
+  ],
+  "answers": [
+    {
+      "id": 1,
+      "question_id": 1,
+      "text": "var",
+      "is_correct": 0
+    },
+    {
+      "id": 2,
+      "question_id": 1,
+      "text": "const",
+      "is_correct": 1
+    },
+    {
+      "id": 3,
+      "question_id": 1,
+      "text": "let",
+      "is_correct": 0
+    },
+    {
+      "id": 4,
+      "question_id": 2,
+      "text": "let",
+      "is_correct": 1
+    },
+    {
+      "id": 5,
+      "question_id": 2,
+      "text": "const",
+      "is_correct": 1
+    },
+    {
+      "id": 6,
+      "question_id": 2,
+      "text": "var",
+      "is_correct": 0
+    }
+  ],
+  "submissions": [
+    {
+      "id": 1,
+      "student_id": 2,
+      "assignment_id": 1,
+      "file": null,
+      "score": 50,
+      "submitted_at": "2026-03-20T03:51:19.919Z",
+      "status": "SUBMITTED",
+      "attempt_no": 1
+    }
+  ],
+  "test_answers": [
+    {
+      "id": 1,
+      "submission_id": 1,
+      "question_id": 1,
+      "answer_id": 2
+    },
+    {
+      "id": 2,
+      "submission_id": 1,
+      "question_id": 2,
+      "answer_id": 6
+    }
+  ],
+  "activity_log": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "action": "Начальные данные LMS созданы",
+      "created_at": "2026-03-20T03:30:34.403Z"
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T03:33:41.776Z"
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T03:45:34.095Z"
+    },
+    {
+      "id": 4,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T03:48:22.023Z"
+    },
+    {
+      "id": 5,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T03:49:18.847Z"
+    },
+    {
+      "id": 6,
+      "user_id": 1,
+      "action": "Создан курс 3",
+      "created_at": "2026-03-20T03:50:15.959Z"
+    },
+    {
+      "id": 7,
+      "user_id": 2,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T03:50:50.804Z"
+    },
+    {
+      "id": 8,
+      "user_id": 2,
+      "action": "Сдан тест #1, оценка 50",
+      "created_at": "2026-03-20T03:51:19.919Z"
+    },
+    {
+      "id": 9,
+      "user_id": 3,
+      "action": "Регистрация нового студента",
+      "created_at": "2026-03-20T03:54:22.639Z"
+    },
+    {
+      "id": 10,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:00:35.105Z"
+    },
+    {
+      "id": 11,
+      "user_id": 4,
+      "action": "Регистрация нового студента",
+      "created_at": "2026-03-20T04:07:32.947Z"
+    },
+    {
+      "id": 12,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:07:52.177Z"
+    },
+    {
+      "id": 13,
+      "user_id": 1,
+      "action": "Ручная корректировка оценки submission #1",
+      "created_at": "2026-03-20T04:07:59.969Z"
+    },
+    {
+      "id": 14,
+      "user_id": 1,
+      "action": "Создана тема ИИ",
+      "created_at": "2026-03-20T04:09:00.951Z"
+    },
+    {
+      "id": 15,
+      "user_id": 2,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:09:13.776Z"
+    },
+    {
+      "id": 16,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:09:58.373Z"
+    },
+    {
+      "id": 17,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:11:17.987Z"
+    },
+    {
+      "id": 18,
+      "user_id": 1,
+      "action": "Создан курс 4",
+      "created_at": "2026-03-20T04:12:26.674Z"
+    },
+    {
+      "id": 19,
+      "user_id": 1,
+      "action": "Создана категория: Беговые дорожки ",
+      "created_at": "2026-03-20T04:12:30.823Z"
+    },
+    {
+      "id": 20,
+      "user_id": 2,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:12:37.821Z"
+    },
+    {
+      "id": 21,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:12:48.197Z"
+    },
+    {
+      "id": 22,
+      "user_id": 1,
+      "action": "Создано задание #3 (TEST)",
+      "created_at": "2026-03-20T04:13:26.123Z"
+    },
+    {
+      "id": 23,
+      "user_id": 2,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:13:31.211Z"
+    },
+    {
+      "id": 24,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:48:02.176Z"
+    },
+    {
+      "id": 25,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T04:48:42.204Z"
+    },
+    {
+      "id": 26,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-20T10:21:15.764Z"
+    },
+    {
+      "id": 27,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-26T18:55:55.702Z"
+    },
+    {
+      "id": 28,
+      "user_id": 1,
+      "action": "Создана тема Nnnnw",
+      "created_at": "2026-03-26T18:56:41.923Z"
+    },
+    {
+      "id": 29,
+      "user_id": 2,
+      "action": "Успешный вход",
+      "created_at": "2026-03-26T18:56:51.065Z"
+    },
+    {
+      "id": 30,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-26T18:57:08.323Z"
+    },
+    {
+      "id": 31,
+      "user_id": 1,
+      "action": "Создан курс 6",
+      "created_at": "2026-03-26T19:03:22.931Z"
+    },
+    {
+      "id": 32,
+      "user_id": 1,
+      "action": "Создана категория: Итоговая",
+      "created_at": "2026-03-26T19:03:31.412Z"
+    },
+    {
+      "id": 33,
+      "user_id": 1,
+      "action": "Создана тема сми система",
+      "created_at": "2026-03-26T19:04:14.682Z"
+    },
+    {
+      "id": 34,
+      "user_id": 1,
+      "action": "Создано задание #4 (DOCUMENT)",
+      "created_at": "2026-03-26T19:05:34.994Z"
+    },
+    {
+      "id": 35,
+      "user_id": 2,
+      "action": "Успешный вход",
+      "created_at": "2026-03-26T19:05:45.988Z"
+    },
+    {
+      "id": 36,
+      "user_id": 2,
+      "action": "Успешный вход",
+      "created_at": "2026-03-26T19:07:12.783Z"
+    },
+    {
+      "id": 37,
+      "user_id": 2,
+      "action": "Успешный вход",
+      "created_at": "2026-03-26T19:09:26.502Z"
+    },
+    {
+      "id": 38,
+      "user_id": 1,
+      "action": "Успешный вход",
+      "created_at": "2026-03-26T19:09:31.173Z"
+    },
+    {
+      "id": 39,
+      "user_id": 5,
+      "action": "Регистрация нового студента",
+      "created_at": "2026-03-26T19:29:29.640Z"
+    },
+    {
+      "id": 40,
+      "user_id": 6,
+      "action": "Регистрация нового студента",
+      "created_at": "2026-03-26T19:32:00.299Z"
+    }
+  ],
+  "counters": {
+    "users": 7,
+    "courses": 5,
+    "groups": 6,
+    "themes": 5,
+    "categories": 4,
+    "assignments": 5,
+    "tests": 3,
+    "questions": 3,
+    "answers": 7,
+    "submissions": 2,
+    "test_answers": 3,
+    "activity_log": 41
+  }
+}
