@@ -25,6 +25,16 @@ function getMongoDbName(uri) {
   }
 }
 
+function getMongoConnectionLabel(uri) {
+  try {
+    const parsed = new URL(uri);
+    const dbName = getMongoDbName(uri);
+    return `${parsed.hostname}/${dbName}`;
+  } catch {
+    return "configured";
+  }
+}
+
 const MONGO_DB_NAME = process.env.MONGO_DB_NAME || getMongoDbName(MONGO_URI);
 
 const app = express();
@@ -139,7 +149,7 @@ async function initStorage() {
 
   try {
     await loadDbFromMongo();
-    console.log(`Storage mode: MongoDB (${MONGO_URI}/${MONGO_DB_NAME})`);
+    console.log(`Storage mode: MongoDB (${getMongoConnectionLabel(MONGO_URI)})`);
   } catch (error) {
     console.warn("MongoDB connection failed, switching to JSON file mode.");
     console.warn(error.message);
