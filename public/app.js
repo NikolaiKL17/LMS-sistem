@@ -3,6 +3,13 @@ const state = {
   role: localStorage.getItem("role") || "",
   name: localStorage.getItem("name") || "",
   adminPreviewGroupId: localStorage.getItem("adminPreviewGroupId") || "",
+  studentUi: {
+    tab: "tasks",
+    courseId: "",
+    themeId: "",
+    assignmentId: "",
+    activeTest: null,
+  },
 };
 
 const loginView = document.getElementById("loginView");
@@ -20,6 +27,60 @@ function statusClass(status) {
   if (status === "выполнено") return "ok";
   if (status === "в процессе" || status === "не начато") return "warn";
   return "bad";
+}
+
+function formatDateTime(value, fallback = "-") {
+  return value ? new Date(value).toLocaleString("ru-RU") : fallback;
+}
+
+function courseStats(course) {
+  const assignments = course.themes.flatMap((theme) => theme.assignments);
+  return {
+    total: assignments.length,
+    completed: assignments.filter((item) => item.status === "выполнено").length,
+    overdue: assignments.filter((item) => item.status === "просрочено").length,
+  };
+}
+
+function ensureStudentSelection(courses) {
+  if (!courses.length) {
+    state.studentUi.courseId = "";
+    state.studentUi.themeId = "";
+    state.studentUi.assignmentId = "";
+    state.studentUi.activeTest = null;
+
+    return {
+      selectedCourse: null,
+      selectedTheme: null,
+      selectedAssignment: null,
+      themeAssignments: [],
+    };
+  }
+
+  const selectedCourse = courses.find((course) => String(course.id) === String(state.studentUi.courseId)) || courses[0];
+  const themes = selectedCourse.themes || [];
+  const selectedTheme = themes.find((theme) => String(theme.id) === String(state.studentUi.themeId)) || themes[0] || null;
+  const themeAssignments = selectedTheme?.assignments || [];
+  const selectedAssignment =
+    themeAssignments.find((assignment) => String(assignment.id) === String(state.studentUi.assignmentId)) || themeAssignments[0] || null;
+
+  state.studentUi.courseId = selectedCourse ? String(selectedCourse.id) : "";
+  state.studentUi.themeId = selectedTheme ? String(selectedTheme.id) : "";
+  state.studentUi.assignmentId = selectedAssignment ? String(selectedAssignment.id) : "";
+
+  if (
+    state.studentUi.activeTest &&
+    (!selectedAssignment || String(state.studentUi.activeTest.assignment.id) !== String(selectedAssignment.id))
+  ) {
+    state.studentUi.activeTest = null;
+  }
+
+  return {
+    selectedCourse,
+    selectedTheme,
+    selectedAssignment,
+    themeAssignments,
+  };
 }
 
 async function api(url, options = {}) {
@@ -416,147 +477,314 @@ async function renderAdmin() {
   }
 }
 
-function answersUi(question, i) {
+function answersUi(question) {
   return question.answers
     .map(
-      (a) => `<label><input type="checkbox" name="q-${question.id}" value="${a.id}"/> ${String.fromCharCode(97 + i)}. ${a.text}</label>`
+      (a, index) =>
+        `<label class="answer-option"><input type="checkbox" name="q-${question.id}" value="${a.id}"/> <span>${String.fromCharCode(97 + index)}.</span> ${a.text}</label>`
     )
-    .join("<br />");
+    .join("");
 }
 
 async function renderStudent() {
   const [coursesData, grades] = await Promise.all([api("/api/student/courses"), api("/api/student/grades")]);
+  const courses = coursesData.courses || [];
+  const { selectedCourse, selectedTheme, selectedAssignment, themeAssignments } = ensureStudentSelection(courses);
+  const activeTest = state.studentUi.activeTest;
+  const currentTab = state.studentUi.tab;
+  const stats = selectedCourse ? courseStats(selectedCourse) : { total: 0, completed: 0, overdue: 0 };
 
   studentView.innerHTML = `
-    <section class="panel card">
-      <h3>Мои курсы</h3>
-      <div><b>Группа:</b> ${coursesData.groupId}</div>
-      ${coursesData.courses
-        .map(
-          (course) => `
-          <article class="panel card">
-            <h4>${course.title}</h4>
-            <p>${course.description || ""}</p>
-            ${course.themes
-              .map(
-                (theme) => `
-                <div class="panel card">
-                  <h5>${theme.title}</h5>
-                  <p>${theme.description || ""}</p>
-                  <table class="responsive-table">
-                    <thead><tr><th>Задание</th><th>Тип</th><th>Категория</th><th>Дедлайн</th><th>Статус</th><th>Действие</th></tr></thead>
-                    <tbody>
-                      ${theme.assignments
-                        .map(
-                          (a) => `
-                            <tr>
-                              <td data-label="Задание">${a.title}</td>
-                              <td data-label="Тип">${a.type}</td>
-                              <td data-label="Категория">${a.category_name || "-"}</td>
-                              <td data-label="Дедлайн">${a.deadline ? new Date(a.deadline).toLocaleString() : "-"}</td>
-                              <td data-label="Статус"><span class="status ${statusClass(a.status)}">${a.status}</span></td>
-                              <td data-label="Действие">
-                                ${a.type === "TEST" ? `<button data-test="${a.id}">Пройти тест</button>` : `<label><input type="file" data-doc="${a.id}" />` + `<span> Загрузить</span></label>`}
-                              </td>
-                            </tr>`
-                        )
-                        .join("")}
-                    </tbody>
-                  </table>
-                </div>`
-              )
+    <section class="student-shell">
+      <header class="student-hero panel">
+        <div class="student-hero-copy">
+          <p class="student-eyebrow">Личный кабинет студента</p>
+          <h3>${selectedCourse ? selectedCourse.title : "Ваши курсы появятся здесь"}</h3>
+          <p>${selectedCourse?.description || "Откройте курс, выберите тему в меню и работайте с заданиями в одном экране."}</p>
+        </div>
+
+        <div class="student-hero-meta">
+          <div class="student-metric">
+            <span>Группа</span>
+            <strong>${coursesData.groupId || "-"}</strong>
+          </div>
+          <div class="student-metric">
+            <span>Выполнено</span>
+            <strong>${stats.completed}/${stats.total}</strong>
+          </div>
+          <div class="student-metric ${stats.overdue ? "danger" : ""}">
+            <span>Просрочено</span>
+            <strong>${stats.overdue}</strong>
+          </div>
+        </div>
+
+        <div class="student-toolbar">
+          <div class="student-course-menu">
+            ${courses
+              .map((course) => {
+                const summary = courseStats(course);
+                const activeClass = String(course.id) === String(state.studentUi.courseId) ? "active" : "";
+                return `<button type="button" class="course-pill ${activeClass}" data-course="${course.id}">
+                  <span>${course.title}</span>
+                  <small>${summary.completed}/${summary.total}</small>
+                </button>`;
+              })
               .join("")}
-          </article>`
-        )
-        .join("")}
-    </section>
+          </div>
 
-    <section class="panel card">
-      <h3>Мои оценки</h3>
-      <table class="responsive-table">
-        <thead><tr><th>Курс</th><th>Задание</th><th>Попытка</th><th>Оценка</th><th>Дата</th></tr></thead>
-        <tbody>
-          ${grades
-            .map(
-              (g) => `<tr><td data-label="Курс">${g.course_title}</td><td data-label="Задание">${g.assignment_title}</td><td data-label="Попытка">${g.attempt_no}</td><td data-label="Оценка">${g.score ?? "-"}/${g.max_score}</td><td data-label="Дата">${new Date(g.submitted_at).toLocaleString()}</td></tr>`
-            )
-            .join("")}
-        </tbody>
-      </table>
-    </section>
+          <div class="student-section-tabs">
+            <button type="button" class="section-tab ${currentTab === "tasks" ? "active" : ""}" data-tab="tasks">Задания</button>
+            <button type="button" class="section-tab ${currentTab === "grades" ? "active" : ""}" data-tab="grades">Оценки</button>
+          </div>
+        </div>
+      </header>
 
-    <section id="testBlock" class="panel card hidden"></section>
+      <div class="student-main-grid">
+        <aside class="student-sidebar panel">
+          <div class="student-sidebar-head">
+            <p class="student-sidebar-label">Темы</p>
+            <strong>${selectedCourse ? selectedCourse.themes.length : 0}</strong>
+          </div>
+
+          <div class="theme-menu">
+            ${(selectedCourse?.themes || [])
+              .map((theme) => {
+                const activeClass = String(theme.id) === String(state.studentUi.themeId) ? "active" : "";
+                return `<button type="button" class="theme-link ${activeClass}" data-theme="${theme.id}">
+                  <span>${theme.title}</span>
+                  <small>${theme.assignments.length} шт.</small>
+                </button>`;
+              })
+              .join("")}
+          </div>
+
+          <div class="student-sidebar-head assignments-head">
+            <p class="student-sidebar-label">Лента заданий</p>
+            <strong>${themeAssignments.length}</strong>
+          </div>
+
+          <div class="assignment-list">
+            ${themeAssignments.length
+              ? themeAssignments
+                  .map((assignment) => {
+                    const activeClass = String(assignment.id) === String(state.studentUi.assignmentId) ? "active" : "";
+                    return `<button type="button" class="assignment-link ${activeClass}" data-assignment="${assignment.id}">
+                      <span class="assignment-link-title">${assignment.title}</span>
+                      <span class="assignment-link-meta">
+                        <span class="mini-type">${assignment.type}</span>
+                        <span class="status ${statusClass(assignment.status)}">${assignment.status}</span>
+                      </span>
+                    </button>`;
+                  })
+                  .join("")
+              : `<div class="empty-note">В выбранной теме пока нет заданий.</div>`}
+          </div>
+        </aside>
+
+        <section class="student-stage panel">
+          ${
+            currentTab === "grades"
+              ? `
+              <div class="stage-header">
+                <div>
+                  <p class="student-eyebrow">Успеваемость</p>
+                  <h3>История попыток и оценок</h3>
+                </div>
+              </div>
+
+              <div class="grades-summary">
+                <div class="grades-chip">Всего попыток: <strong>${grades.length}</strong></div>
+                <div class="grades-chip">Оценено: <strong>${grades.filter((item) => item.score !== null).length}</strong></div>
+              </div>
+
+              <table class="responsive-table grades-table">
+                <thead><tr><th>Курс</th><th>Задание</th><th>Попытка</th><th>Оценка</th><th>Дата</th></tr></thead>
+                <tbody>
+                  ${grades
+                    .map(
+                      (g) => `<tr><td data-label="Курс">${g.course_title}</td><td data-label="Задание">${g.assignment_title}</td><td data-label="Попытка">${g.attempt_no}</td><td data-label="Оценка">${g.score ?? "-"}/${g.max_score}</td><td data-label="Дата">${formatDateTime(g.submitted_at)}</td></tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            `
+              : selectedAssignment
+                ? `
+                <div class="stage-header">
+                  <div>
+                    <p class="student-eyebrow">${selectedTheme?.title || "Тема"}</p>
+                    <h3>${selectedAssignment.title}</h3>
+                  </div>
+                  <span class="status ${statusClass(selectedAssignment.status)}">${selectedAssignment.status}</span>
+                </div>
+
+                <div class="assignment-meta-strip">
+                  <div><span>Тип</span><strong>${selectedAssignment.type}</strong></div>
+                  <div><span>Категория</span><strong>${selectedAssignment.category_name || "Без категории"}</strong></div>
+                  <div><span>Дедлайн</span><strong>${formatDateTime(selectedAssignment.deadline, "Без дедлайна")}</strong></div>
+                  <div><span>Макс. балл</span><strong>${selectedAssignment.max_score}</strong></div>
+                </div>
+
+                <div class="assignment-copy">
+                  <p>${selectedAssignment.description || "Описание пока не добавлено."}</p>
+                  ${selectedTheme?.description ? `<p class="theme-footnote">Тема: ${selectedTheme.description}</p>` : ""}
+                </div>
+
+                ${
+                  activeTest && String(activeTest.assignment.id) === String(selectedAssignment.id)
+                    ? `
+                    <section class="test-stage">
+                      <div class="test-stage-head">
+                        <div>
+                          <p class="student-eyebrow">Онлайн-тест</p>
+                          <h4>${activeTest.assignment.title}</h4>
+                        </div>
+                        <button type="button" class="secondary" data-close-test="${selectedAssignment.id}">Свернуть</button>
+                      </div>
+
+                      <form id="testForm" class="form-grid test-form">
+                        ${activeTest.questions
+                          .map(
+                            (q, index) => `
+                            <article class="question-card">
+                              <b>${index + 1}. ${q.text}</b>
+                              <div class="answer-list">${answersUi(q)}</div>
+                            </article>`
+                          )
+                          .join("")}
+                        <button>Отправить тест</button>
+                      </form>
+                    </section>
+                  `
+                    : `
+                    <div class="assignment-actions-box">
+                      ${
+                        selectedAssignment.type === "TEST"
+                          ? `<button type="button" data-open-test="${selectedAssignment.id}">Открыть тест</button>`
+                          : `<label class="upload-box"><span>Загрузить файл ответа</span><input type="file" data-doc="${selectedAssignment.id}" /></label>`
+                      }
+                    </div>
+                  `
+                }
+              `
+                : `
+                <div class="empty-stage">
+                  <p class="student-eyebrow">Навигация</p>
+                  <h3>Выберите тему и задание</h3>
+                  <p>Слева доступна лента тем и быстрый переход к заданиям выбранного курса.</p>
+                </div>
+              `
+          }
+        </section>
+      </div>
+    </section>
   `;
 
-  studentView.querySelectorAll("button[data-test]").forEach((btn) => {
-    btn.onclick = async () => {
-      const assignmentId = btn.dataset.test;
+  studentView.onclick = async (event) => {
+    const courseButton = event.target.closest("[data-course]");
+    if (courseButton) {
+      state.studentUi.courseId = courseButton.dataset.course;
+      state.studentUi.themeId = "";
+      state.studentUi.assignmentId = "";
+      state.studentUi.activeTest = null;
+      await renderStudent();
+      return;
+    }
+
+    const tabButton = event.target.closest("[data-tab]");
+    if (tabButton) {
+      state.studentUi.tab = tabButton.dataset.tab;
+      state.studentUi.activeTest = null;
+      await renderStudent();
+      return;
+    }
+
+    const themeButton = event.target.closest("[data-theme]");
+    if (themeButton) {
+      state.studentUi.themeId = themeButton.dataset.theme;
+      state.studentUi.assignmentId = "";
+      state.studentUi.activeTest = null;
+      await renderStudent();
+      return;
+    }
+
+    const assignmentButton = event.target.closest("[data-assignment]");
+    if (assignmentButton) {
+      state.studentUi.assignmentId = assignmentButton.dataset.assignment;
+      state.studentUi.activeTest = null;
+      await renderStudent();
+      return;
+    }
+
+    const openTestButton = event.target.closest("[data-open-test]");
+    if (openTestButton) {
+      const assignmentId = openTestButton.dataset.openTest;
       try {
-        const test = await api(`/api/tests/${assignmentId}`);
-        const block = document.getElementById("testBlock");
-        block.classList.remove("hidden");
-        block.innerHTML = `
-          <h3>Тест: ${test.assignment.title}</h3>
-          <form id="testForm" class="form-grid">
-            ${test.questions
-              .map(
-                (q, i) => `
-                <div>
-                  <b>${i + 1}. ${q.text}</b>
-                  <div>${answersUi(q, i)}</div>
-                </div>`
-              )
-              .join("")}
-            <button>Отправить тест</button>
-          </form>
-        `;
-
-        block.querySelector("#testForm").onsubmit = async (e) => {
-          e.preventDefault();
-          const answers = [];
-          for (const q of test.questions) {
-            const checked = [...block.querySelectorAll(`input[name='q-${q.id}']:checked`)];
-            for (const node of checked) {
-              answers.push({ questionId: q.id, answerId: Number(node.value) });
-            }
-          }
-
-          const result = await api(`/api/student/tests/${assignmentId}/submit`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ answers }),
-          });
-
-          alert(`Тест отправлен. Балл: ${result.score}`);
-          await renderStudent();
-        };
+        state.studentUi.activeTest = await api(`/api/tests/${assignmentId}`);
+        await renderStudent();
       } catch (err) {
         alert(err.message);
       }
-    };
-  });
+      return;
+    }
 
-  studentView.querySelectorAll("input[data-doc]").forEach((fileInput) => {
-    fileInput.onchange = async () => {
-      const assignmentId = fileInput.dataset.doc;
-      const file = fileInput.files[0];
-      if (!file) return;
+    const closeTestButton = event.target.closest("[data-close-test]");
+    if (closeTestButton) {
+      state.studentUi.activeTest = null;
+      await renderStudent();
+    }
+  };
 
-      const fd = new FormData();
-      fd.append("file", file);
+  studentView.onchange = async (event) => {
+    const fileInput = event.target.closest("input[data-doc]");
+    if (!fileInput) return;
+
+    const assignmentId = fileInput.dataset.doc;
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    const fd = new FormData();
+    fd.append("file", file);
+
+    try {
+      await api(`/api/student/assignments/${assignmentId}/upload`, {
+        method: "POST",
+        body: fd,
+      });
+      alert("Файл загружен");
+      await renderStudent();
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  const testForm = studentView.querySelector("#testForm");
+  if (testForm && activeTest) {
+    testForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const answers = [];
+      for (const q of activeTest.questions) {
+        const checked = [...studentView.querySelectorAll(`input[name='q-${q.id}']:checked`)];
+        for (const node of checked) {
+          answers.push({ questionId: q.id, answerId: Number(node.value) });
+        }
+      }
 
       try {
-        await api(`/api/student/assignments/${assignmentId}/upload`, {
+        const result = await api(`/api/student/tests/${activeTest.assignment.id}/submit`, {
           method: "POST",
-          body: fd,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ answers }),
         });
-        alert("Файл загружен");
+
+        alert(`Тест отправлен. Балл: ${result.score}`);
+        state.studentUi.activeTest = null;
         await renderStudent();
       } catch (err) {
         alert(err.message);
       }
     };
-  });
+  }
 }
 
 async function bootstrap() {
@@ -641,6 +869,13 @@ showRegisterBtn.onclick = () => showAuthForm("register");
 
 document.getElementById("logoutBtn").onclick = () => {
   clearAuth();
+  state.studentUi = {
+    tab: "tasks",
+    courseId: "",
+    themeId: "",
+    assignmentId: "",
+    activeTest: null,
+  };
   bootstrap();
 };
 

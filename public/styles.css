@@ -168,9 +168,45 @@ button.secondary {
   margin-bottom: 16px;
 }
 
-.role-badge {
-  margin: 2px 0 0;
+.topbar-brand,
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #1f2433, #39415d);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.topbar-kicker {
+  margin: 0 0 4px;
   color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+#welcome {
+  margin: 0;
+}
+
+.role-badge {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
 }
 
 .stack {
@@ -236,6 +272,329 @@ td {
   color: var(--bad);
 }
 
+.student-shell {
+  display: grid;
+  gap: 18px;
+}
+
+.student-hero,
+.student-sidebar,
+.student-stage {
+  padding: 22px;
+}
+
+.student-hero {
+  display: grid;
+  gap: 18px;
+  background:
+    radial-gradient(circle at top right, rgba(214, 143, 61, 0.16), transparent 32%),
+    linear-gradient(180deg, #fffdf9 0%, #fff8ef 100%);
+}
+
+.student-hero-copy h3,
+.stage-header h3,
+.empty-stage h3 {
+  margin: 6px 0 8px;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.student-hero-copy p:last-child,
+.assignment-copy p,
+.empty-stage p:last-child {
+  margin: 0;
+  color: var(--muted);
+}
+
+.student-eyebrow {
+  margin: 0;
+  color: #8b5d20;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.student-hero-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.student-metric {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(231, 220, 200, 0.95);
+}
+
+.student-metric span,
+.assignment-meta-strip span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.student-metric strong,
+.assignment-meta-strip strong {
+  font-size: 22px;
+}
+
+.student-metric.danger strong {
+  color: var(--bad);
+}
+
+.student-toolbar {
+  display: grid;
+  gap: 14px;
+}
+
+.student-course-menu,
+.student-section-tabs,
+.theme-menu,
+.assignment-list,
+.answer-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.course-pill,
+.section-tab,
+.theme-link,
+.assignment-link {
+  min-height: unset;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+}
+
+.course-pill {
+  padding: 12px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.course-pill small,
+.theme-link small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.course-pill.active,
+.section-tab.active,
+.theme-link.active,
+.assignment-link.active {
+  background: linear-gradient(135deg, #172036, #2e3b5c);
+  color: #fff;
+  border-color: transparent;
+}
+
+.course-pill.active small,
+.theme-link.active small,
+.assignment-link.active .mini-type {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.student-section-tabs {
+  padding-top: 2px;
+}
+
+.section-tab {
+  padding: 12px 18px;
+  border-radius: 999px;
+}
+
+.student-main-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.student-sidebar {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.student-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.student-sidebar-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.assignments-head {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.theme-menu,
+.assignment-list {
+  flex-direction: column;
+}
+
+.theme-link,
+.assignment-link {
+  width: 100%;
+  padding: 14px;
+  border-radius: 18px;
+  text-align: left;
+}
+
+.theme-link span,
+.assignment-link-title {
+  display: block;
+  font-weight: 700;
+}
+
+.assignment-link-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-type {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.student-stage {
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.stage-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.assignment-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.assignment-meta-strip > div,
+.grades-chip,
+.question-card,
+.empty-note,
+.assignment-actions-box,
+.upload-box,
+.empty-stage {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 251, 245, 0.96), rgba(255, 255, 255, 0.96));
+}
+
+.assignment-copy {
+  display: grid;
+  gap: 12px;
+}
+
+.theme-footnote {
+  font-size: 14px;
+}
+
+.assignment-actions-box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.upload-box {
+  display: inline-grid;
+  gap: 10px;
+  min-width: min(100%, 340px);
+}
+
+.upload-box input {
+  border-style: dashed;
+}
+
+.test-stage {
+  display: grid;
+  gap: 16px;
+}
+
+.test-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.test-stage-head h4 {
+  margin: 6px 0 0;
+  font-size: 24px;
+}
+
+.test-form {
+  gap: 14px;
+}
+
+.question-card {
+  display: grid;
+  gap: 12px;
+}
+
+.answer-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.answer-option span {
+  min-width: 18px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.answer-option input {
+  width: auto;
+  margin-top: 2px;
+}
+
+.grades-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.grades-chip {
+  font-size: 14px;
+}
+
+.grades-table {
+  overflow: hidden;
+}
+
+.empty-note,
+.empty-stage {
+  color: var(--muted);
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
@@ -262,6 +621,12 @@ td {
     grid-template-columns: 1fr;
   }
 
+  .student-hero-meta,
+  .assignment-meta-strip,
+  .student-main-grid {
+    grid-template-columns: 1fr;
+  }
+
   .layout {
     padding: 14px;
   }
@@ -271,8 +636,17 @@ td {
     align-items: stretch;
   }
 
+  .topbar-brand,
+  .topbar-actions {
+    justify-content: space-between;
+  }
+
   .topbar button {
     width: 100%;
+  }
+
+  .student-sidebar {
+    position: static;
   }
 
   .card,
@@ -311,6 +685,38 @@ td {
   .row input,
   .row select {
     width: 100%;
+  }
+
+  .topbar-brand,
+  .topbar-actions,
+  .stage-header,
+  .test-stage-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .student-hero,
+  .student-sidebar,
+  .student-stage {
+    padding: 16px;
+  }
+
+  .student-hero-copy h3,
+  .stage-header h3,
+  .empty-stage h3 {
+    font-size: 26px;
+  }
+
+  .student-course-menu,
+  .student-section-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .course-pill,
+  .section-tab {
+    flex: 0 0 auto;
   }
 
   .responsive-table,
@@ -389,5 +795,16 @@ td {
 
   .responsive-table td::before {
     margin-bottom: 2px;
+  }
+
+  .student-metric strong,
+  .assignment-meta-strip strong {
+    font-size: 18px;
+  }
+
+  .topbar-mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
   }
 }

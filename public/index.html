@@ -68,11 +68,18 @@
 
       <section id="appView" class="hidden">
         <header class="topbar panel">
-          <div>
-            <h2 id="welcome"></h2>
-            <p id="roleBadge" class="role-badge"></p>
+          <div class="topbar-brand">
+            <div class="topbar-mark">LMS</div>
+            <div>
+              <p class="topbar-kicker">Учебный портал</p>
+              <h2 id="welcome"></h2>
+            </div>
           </div>
-          <button id="logoutBtn" class="secondary">Выйти</button>
+
+          <div class="topbar-actions">
+            <p id="roleBadge" class="role-badge"></p>
+            <button id="logoutBtn" class="secondary">Выйти</button>
+          </div>
         </header>
 
         <div id="adminView" class="hidden stack"></div>
